@@ -1,0 +1,175 @@
+.container{
+
+  min-height:100vh;
+
+  background:#f3f4f6;
+
+  padding:50px;
+}
+
+/* BACK BUTTON */
+
+.backBtn{
+
+  display:inline-block;
+
+  text-decoration:none;
+
+  background:#7c3aed;
+
+  color:white;
+
+  padding:12px 25px;
+
+  border-radius:12px;
+
+  font-size:18px;
+
+  margin-bottom:40px;
+
+  transition:0.3s;
+}
+
+.backBtn:hover{
+
+  background:#5b21b6;
+}
+
+/* CARD */
+
+.detailsCard{
+
+  background:white;
+
+  border-radius:25px;
+
+  padding:40px;
+
+  display:flex;
+
+  gap:50px;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+
+.detailsImage{
+
+  width:400px;
+
+  height:400px;
+
+  object-fit:cover;
+
+  border-radius:20px;
+
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* CONTENT */
+
+.detailsContent{
+
+  flex:1;
+}
+
+/* TITLE */
+
+.detailsContent h1{
+
+  font-size:55px;
+
+  color:#111827;
+
+  margin-bottom:20px;
+}
+
+/* DESCRIPTION */
+
+.detailsDesc{
+
+  font-size:20px;
+
+  line-height:1.8;
+
+  color:#6b7280;
+
+  margin-bottom:25px;
+}
+
+/* RATING */
+
+.detailsContent h3{
+
+  color:#f59e0b;
+
+  font-size:25px;
+
+  margin-bottom:20px;
+}
+
+/* PRICE */
+
+.detailsPrice{
+
+  font-size:45px;
+
+  color:#7c3aed;
+
+  margin-bottom:30px;
+}
+
+/* BUTTON */
+
+.orderBtn{
+
+  padding:15px 35px;
+
+  border:none;
+
+  background:#7c3aed;
+
+  color:white;
+
+  font-size:18px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.orderBtn:hover{
+
+  background:#5b21b6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .detailsCard{
+
+    flex-direction:column;
+
+    text-align:center;
+  }
+
+  .detailsImage{
+
+    width:100%;
+
+    height:auto;
+  }
+
+  .detailsContent h1{
+
+    font-size:40px;
+  }
+}

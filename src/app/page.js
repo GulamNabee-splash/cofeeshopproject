@@ -1,66 +1,233 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link"
 
-export default function Home() {
+import {
+  FaWhatsapp,
+  FaFacebook,
+  FaInstagram
+} from "react-icons/fa"
+
+async function getCoffee() {
+
+  try {
+
+    const response = await fetch(
+      "https://api.sampleapis.com/coffee/hot",
+      {
+        cache: "no-store"
+      }
+    )
+
+    if (!response.ok) {
+
+      return []
+    }
+
+    const data = await response.json()
+
+    return data
+
+  } catch (error) {
+
+    console.log(error)
+
+    return []
+  }
+}
+
+export default async function Home() {
+
+  const coffee = await getCoffee()
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+    <div className="container">
+
+      {/* TOP BAR */}
+
+      <div className="topBar">
+
+        <p>
+          📍 Plot No. 355, Behram Nagar,
+          Bandra East, Mumbai - 400058
+        </p>
+
+        <p>
+          📞 +91 9876543210
+        </p>
+
+        <p>
+          ✉️ brewheaven@gmail.com
+        </p>
+
+        <p>
+          🕒 Open: 8 AM - 11 PM
+        </p>
+
+      </div>
+
+      {/* LINE */}
+
+      <hr className="line" />
+
+      {/* HEADER */}
+
+      <div className="header">
+
+        {/* LEFT */}
+
+        <div className="leftHeader">
+
+          <h1 className="logo">
+
+            ☕ Brew Heaven
+
+          </h1>
+
+          <p className="tagline">
+
+            Fresh Coffee • Good Mood • Great Taste
+
           </p>
+
+          <p className="description">
+
+            Welcome to Brew Heaven —
+            premium coffee experience
+            with delicious hot coffee
+            and relaxing vibes.
+
+          </p>
+
+          {/* SOCIAL ICONS */}
+
+          <div className="socialIcons">
+
+            <a
+              href="https://wa.me/919876543210"
+              target="_blank"
+              rel="noreferrer"
+            >
+
+              <FaWhatsapp />
+
+              WhatsApp
+
+            </a>
+
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+            >
+
+              <FaFacebook />
+
+              Facebook
+
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+            >
+
+              <FaInstagram />
+
+              Instagram
+
+            </a>
+
+          </div>
+
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* RIGHT */}
+
+        <div className="rightHeader">
+
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+            alt="coffee"
+            className="headerImage"
+          />
+
         </div>
-      </main>
+
+      </div>
+
+      {/* HEADING */}
+
+      <h1 className="heading">
+
+        Coffee Variants
+
+      </h1>
+
+      {/* CARDS */}
+
+      <div className="cardContainer">
+
+        {
+          Array.isArray(coffee) &&
+
+          coffee.map((item) => (
+
+            <Link
+              key={item.id}
+              href={`/coffee/${item.id}`}
+              className="link"
+            >
+
+              <div className="card">
+
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="coffeeImage"
+                  referrerPolicy="no-referrer"
+                />
+
+                <h2>
+
+                  {item.title}
+
+                </h2>
+
+                <p className="coffeeDesc">
+
+                  Delicious hot coffee
+                  with rich aroma and
+                  premium taste.
+
+                </p>
+
+                <div className="rating">
+
+                  ⭐ 4.5 Rating
+
+                </div>
+
+                <h3 className="price">
+
+                  ₹299
+
+                </h3>
+
+                <button className="buyBtn">
+
+                  Order Now
+
+                </button>
+
+              </div>
+
+            </Link>
+          ))
+        }
+
+      </div>
+
     </div>
-  );
+  )
 }
